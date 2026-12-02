@@ -43,6 +43,24 @@ Incoming Phishing Alert (REST Webhook)
 
 ---
 
+## Testing the Pipeline (Simulated Alert Payload)
+To simulate an email security gateway forwarding a suspicious message to Shuffle, I triggered the workflow via a REST `POST` request with a sample phishing JSON payload:
+
+```bash
+curl -X POST "<YOUR_SHUFFLE_WEBHOOK_URI>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "sender": "billing-alert@paypa1-security-update.com",
+    "sender_ip": "185.220.101.4",
+    "subject": "Urgent: Verify your account immediately",
+    "body": "Dear Customer, please verify your login at http://paypa1-security-update.com from IP 185.220.101.4"
+  }'
+```
+
+Shuffle immediately returns an `execution_id` confirmation (`{"success": true, "execution_id": "..."}`) and kicks off the enrichment and ticketing pipeline.
+
+---
+
 ## Screenshots
 
 ### 1. Completed Shuffle Playbook Execution
