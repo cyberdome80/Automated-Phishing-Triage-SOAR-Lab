@@ -10,7 +10,7 @@ I built this lab to automate that entire initial triage workflow. The goal was t
 ## How the Pipeline Works
 
 ```
-![SOAR Phishing Triage Architecture](00-architecture-diagram.png)
+![SOAR Phishing Triage Architecture](00-architecture-diagram.drawio.png)
 
 ```
 
