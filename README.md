@@ -9,21 +9,9 @@ I built this lab to automate that entire initial triage workflow. The goal was t
 
 ## How the Pipeline Works
 
-```text
-Incoming Phishing Alert (REST Webhook)
-                 │
-                 ▼
-       Shuffle Tools (Parse IoCs)
-   Extracts Sender, IP, Domain & URL
-                 │
-       ┌─────────┼─────────┐
-       ▼         ▼         ▼
-  VirusTotal  AbuseIPDB  URLScan.io
-   (Domain)   (IP Check) (URL Scan)
-       └─────────┼─────────┘
-                 ▼
-    TheHive 5 (Create Incident Case)
-  TLP:AMBER | Severity | Threat Score
+```
+![SOAR Phishing Triage Architecture](00-architecture-diagram.png)
+
 ```
 
 1. **Alert Ingestion:** A simulated phishing email payload hits a REST Webhook trigger in Shuffle.
