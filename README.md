@@ -9,10 +9,10 @@ I built this lab to automate that entire initial triage workflow. The goal was t
 
 ## How the Pipeline Works
 
-```
+
 ![SOAR Phishing Triage Architecture](00-architecture-diagram.drawio.png)
 
-```
+
 
 1. **Alert Ingestion:** A simulated phishing email payload hits a REST Webhook trigger in Shuffle.
 2. **Indicator Extraction:** Shuffle's built-in IOC parser pulls out the sender address, source IP (`185.220.101.4`), domain, and embedded URLs from the raw payload.
